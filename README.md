@@ -1,2 +1,5 @@
 # DRFNet
-Dual-branch late fusion of four-phase CT radiomics for renal cell carcinoma subtype classification.
+
+DRFNet is a dual-branch late-fusion model using four-phase CT radiomics for renal cell carcinoma subtype classification.
+
+The code will be made publicly available upon publication of the associated paper.
