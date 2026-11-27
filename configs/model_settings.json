@@ -1,0 +1,178 @@
+{
+  "labels": [
+    "KICH",
+    "KIRC",
+    "KIRP"
+  ],
+  "phases": [
+    "t1",
+    "t2",
+    "t3",
+    "t4"
+  ],
+  "feature_definitions_per_phase": 1502,
+  "deep": {
+    "outer_folds": 5,
+    "inner_folds": 3,
+    "outer_fold_seed": 20260813,
+    "inner_fold_seed": 20260841,
+    "selection_seed": 20260850,
+    "outer_ensemble_seeds": [
+      20260850,
+      20260851,
+      20260852
+    ],
+    "final_model_seeds": [
+      20260850,
+      20260851,
+      20260852,
+      20260853,
+      20260854
+    ],
+    "capacity_latent_widths": [
+      56,
+      32,
+      16
+    ],
+    "mechanism_candidates": [
+      {
+        "name": "base",
+        "consistency_lambda": 0.0,
+        "phase_dropout_probability": 0.0,
+        "complexity_rank": 0
+      },
+      {
+        "name": "consistency",
+        "consistency_lambda": 0.2,
+        "phase_dropout_probability": 0.0,
+        "complexity_rank": 1
+      },
+      {
+        "name": "phase_dropout",
+        "consistency_lambda": 0.0,
+        "phase_dropout_probability": 0.1,
+        "complexity_rank": 1
+      },
+      {
+        "name": "consistency_plus_phase_dropout",
+        "consistency_lambda": 0.2,
+        "phase_dropout_probability": 0.1,
+        "complexity_rank": 2
+      }
+    ],
+    "training": {
+      "batch_size": 64,
+      "max_epochs": 80,
+      "min_epochs": 15,
+      "patience": 12,
+      "learning_rate": 0.0003,
+      "weight_decay": 1e-05,
+      "class_weight_exponent": 1.0,
+      "gradient_clip_norm": 5.0,
+      "cpu_threads": 8,
+      "device": "cpu"
+    },
+    "selection_rule": {
+      "clean_accuracy_max_drop": 0.02,
+      "clean_balanced_accuracy_max_drop": 0.02,
+      "clean_macro_auc_max_drop": 0.02,
+      "clean_kich_sensitivity_max_drop": 0.05,
+      "worst_view_balanced_accuracy_near_tolerance": 0.005,
+      "worst_view_kich_sensitivity_near_tolerance": 0.02,
+      "preference": "guardrails_then_worst_view_balanced_accuracy_then_worst_view_KICH_sensitivity_then_worst_view_macro_AUC_then_flip_rate_then_simplicity"
+    }
+  },
+  "xgboost": {
+    "n_estimators": 500,
+    "max_depth": 3,
+    "learning_rate": 0.03,
+    "subsample": 0.8,
+    "colsample_bytree": 0.7,
+    "reg_lambda": 1.0,
+    "cpu_threads": 1
+  },
+  "selection": {
+    "k_values": [
+      20,
+      30,
+      40
+    ],
+    "inner_folds": 5,
+    "consensus_folds": 5,
+    "consensus_fraction": 0.8,
+    "correlation_threshold": 0.9,
+    "ranking_seeds": [
+      20260840,
+      20260841,
+      20260842
+    ],
+    "minimum_stability_coverage": 0.8,
+    "class_weight_exponent": 0.5,
+    "outer_fold_seed": 20260813
+  },
+  "classifier_seeds": [
+    20260840,
+    20260841,
+    20260842,
+    20260843,
+    20260844
+  ],
+  "augmentation": {
+    "physical_views_including_clean": 15,
+    "raw_roi_shifts_hu": [
+      -60,
+      -50,
+      -40,
+      -30,
+      -20,
+      -10,
+      0,
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ],
+    "raw_roi_contrasts": [
+      0.8,
+      1.0,
+      1.2
+    ],
+    "intensity_max_abs_shifts_hu": [
+      0,
+      20,
+      40,
+      60
+    ],
+    "locked_xgboost_max_abs_shift_hu": 20
+  },
+  "calibration": {
+    "deep": {
+      "kind": "vector",
+      "value": 1.0
+    },
+    "xgboost": {
+      "kind": "temperature",
+      "value": 0.0
+    }
+  },
+  "fusion": {
+    "kind": "stack",
+    "C": 1.0,
+    "class_weight": "balanced",
+    "final_decision_seed": 20260891
+  },
+  "statistics": {
+    "bootstrap_repetitions": 5000,
+    "unit": "patient",
+    "stratification": "subtype within each cohort",
+    "confidence_level": 0.95
+  },
+  "meta_cross_validation": {
+    "inner_folds": 3,
+    "split_seed": 20261019,
+    "selector_seed": 2026101900,
+    "head_seed": 2026101900
+  }
+}
